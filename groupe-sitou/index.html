@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2b">
+  <meta name="description" content="Groupe Sitou – Espace Sitou, votre partenaire événementiel à Abomey-Calavi. Congrès, séminaires, forums, mariages, réceptions, salons et expositions.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Groupe Sitou | Espace Sitou">
+  <meta property="og:description" content="Donnez une dimension particulière à vos événements à Abomey-Calavi.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85">
+  <title>Groupe Sitou | Espace Sitou – Événementiel à Abomey-Calavi</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #101d2b;
+      --ink-soft: #1d2c3b;
+      --gold: #c8a66a;
+      --gold-light: #e4d2ae;
+      --paper: #f7f5f0;
+      --white: #fff;
+      --muted: #66717b;
+      --line: rgba(16,29,43,.12);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 22px 70px rgba(16,29,43,.13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: .72rem; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 27px; height: 1px; background: currentColor; }
+    .section-title { max-width: 720px; margin: 14px 0 14px; font: 600 clamp(2.15rem, 4.2vw, 3.55rem)/1.12 var(--serif); letter-spacing: -.035em; }
+    .section-intro { max-width: 610px; margin: 0; color: var(--muted); font-size: 1rem; }
+    .btn { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 12px; padding: 0 23px; border: 1px solid transparent; border-radius: 2px; font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; transition: transform .2s ease, background .2s ease, color .2s ease; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: var(--ink); background: var(--gold); }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline { border-color: rgba(255,255,255,.45); color: white; background: transparent; }
+    .btn-outline:hover { color: var(--ink); background: white; }
+    .btn-dark { color: white; background: var(--ink); }
+    .btn-dark:hover { background: var(--ink-soft); }
+    .arrow { font-size: 1.15rem; line-height: 1; }
+    /* Navigation */
+    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(247,245,240,.94); border-bottom: 1px solid rgba(16,29,43,.08); backdrop-filter: blur(16px); }
+    .nav-wrap { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold); font: 600 1.3rem var(--serif); transform: rotate(45deg); }
+    .brand-mark span { transform: rotate(-45deg); }
+    .brand-copy { display: grid; line-height: 1.15; }
+    .brand-copy strong { font: 700 1.07rem var(--serif); letter-spacing: .08em; }
+    .brand-copy small { margin-top: 4px; color: var(--muted); font-size: .58rem; font-weight: 700; letter-spacing: .23em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); }
+    .nav-links a { color: #4b5660; font-size: .78rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: #a17d43; }
+    .nav-contact { min-height: 43px; padding-inline: 18px; font-size: .69rem; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 1.3rem; }
+    /* Hero */
+    .hero { position: relative; overflow: hidden; background: var(--ink); color: white; }
+    .hero-grid { min-height: 655px; display: grid; grid-template-columns: .94fr 1.06fr; align-items: center; gap: 42px; padding-top: 55px; padding-bottom: 60px; }
+    .hero-copy { position: relative; z-index: 2; padding: 32px 0 45px; }
+    .hero .eyebrow { color: var(--gold-light); }
+    .hero h1 { max-width: 610px; margin: 20px 0 22px; font: 500 clamp(3rem, 5.4vw, 5.25rem)/1.04 var(--serif); letter-spacing: -.045em; }
+    .hero h1 em { color: var(--gold-light); font-weight: 500; }
+    .hero-copy > p { max-width: 500px; margin: 0; color: rgba(255,255,255,.72); font-size: 1.02rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .hero-note { display: flex; align-items: center; gap: 13px; margin-top: 37px; color: rgba(255,255,255,.58); font-size: .76rem; }
+    .hero-note:before { content: ""; width: 38px; height: 1px; background: var(--gold); }
+    .hero-visual { position: relative; min-height: 500px; }
+    .hero-photo { position: absolute; inset: 0 0 0 28px; overflow: hidden; }
+    .hero-photo:after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, transparent 55%, rgba(16,29,43,.5)); }
+    .hero-photo img { height: 100%; min-height: 500px; }
+    .hero-frame { position: absolute; z-index: 1; top: 24px; right: -13px; bottom: -18px; left: 13px; border: 1px solid rgba(200,166,106,.62); pointer-events: none; }
+    .hero-stamp { position: absolute; z-index: 2; right: -5px; bottom: 30px; width: 160px; height: 160px; display: grid; place-content: center; border-radius: 50%; color: var(--ink); background: var(--gold); text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,.2); }
+    .hero-stamp strong { font: 600 1.65rem/1.05 var(--serif); }
+    .hero-stamp span { max-width: 100px; margin: 7px auto 0; font-size: .58rem; font-weight: 700; letter-spacing: .13em; line-height: 1.5; text-transform: uppercase; }
+    .hero-bottom { position: absolute; bottom: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--gold) 0 34%, transparent 34%); }
+    /* Intro ribbon */
+    .ribbon { background: #eae5db; }
+    .ribbon-inner { min-height: 100px; display: grid; grid-template-columns: repeat(3,1fr); align-items: center; gap: 22px; }
+    .ribbon-item { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--ink); font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; text-align: center; }
+    .ribbon-item span { color: #a17d43; font: 1.35rem var(--serif); }
+    /* About */
+    .about { padding: 112px 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 90px; }
+    .about-visual { position: relative; min-height: 480px; padding: 0 48px 40px 0; }
+    .about-visual img { height: 440px; }
+    .about-accent { position: absolute; right: 0; bottom: 0; width: 48%; height: 48%; background: var(--gold-light); z-index: -1; }
+    .about-tag { position: absolute; left: -26px; bottom: 58px; width: 155px; padding: 20px 18px; color: white; background: var(--ink); box-shadow: var(--shadow); }
+    .about-tag strong { display: block; font: 600 1.35rem var(--serif); }
+    .about-tag span { display: block; margin-top: 4px; color: rgba(255,255,255,.65); font-size: .65rem; letter-spacing: .11em; text-transform: uppercase; }
+    .about-copy .section-title { max-width: 540px; }
+    .about-copy p { color: var(--muted); }
+    .about-copy .btn { margin-top: 15px; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 27px 0 22px; }
+    .about-point { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); font-size: .82rem; font-weight: 600; }
+    .check { flex: 0 0 21px; width: 21px; height: 21px; display: grid; place-items: center; border-radius: 50%; color: #806231; background: #eee4d1; font-size: .68rem; }
+    /* Services */
+    .services { padding: 105px 0 112px; background: #eeece6; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 44px; }
+    .section-head .section-intro { max-width: 360px; padding-bottom: 8px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .service-card { position: relative; min-height: 310px; overflow: hidden; color: white; background: var(--ink); }
+    .service-card img { position: absolute; inset: 0; height: 100%; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .service-card:hover img { transform: scale(1.07); }
+    .service-card:after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, rgba(12,22,32,.05) 15%, rgba(12,22,32,.84) 100%); }
+    .service-content { position: absolute; z-index: 1; right: 25px; bottom: 24px; left: 25px; }
+    .service-number { display: block; margin-bottom: 8px; color: var(--gold-light); font-size: .67rem; font-weight: 700; letter-spacing: .16em; }
+    .service-content h3 { margin: 0; font: 600 1.55rem/1.2 var(--serif); }
+    .service-content p { max-width: 300px; margin: 8px 0 0; color: rgba(255,255,255,.75); font-size: .8rem; }
+    /* Gallery */
+    .gallery { padding: 110px 0; }
+    .gallery-grid { display: grid; grid-template-columns: 1.15fr .85fr .85fr; grid-template-rows: 210px 210px; gap: 15px; margin-top: 42px; }
+    .gallery-item { position: relative; overflow: hidden; background: #ddd; }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item img { height: 100%; transition: transform .7s ease; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item:after { position: absolute; inset: 45% 0 0; content: ""; background: linear-gradient(transparent,rgba(0,0,0,.42)); }
+    .gallery-label { position: absolute; z-index: 1; bottom: 16px; left: 18px; color: white; font-size: .75rem; font-weight: 600; letter-spacing: .05em; }
+    .gallery-note { margin: 14px 0 0; color: #7a8389; font-size: .72rem; font-style: italic; }
+    /* CTA */
+    .cta-band { position: relative; overflow: hidden; padding: 85px 0; color: white; background: var(--ink); }
+    .cta-band:after { position: absolute; top: -130px; right: -90px; width: 390px; height: 390px; content: ""; border: 1px solid rgba(200,166,106,.28); border-radius: 50%; box-shadow: 0 0 0 35px rgba(200,166,106,.04), 0 0 0 75px rgba(200,166,106,.03); }
+    .cta-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+    .cta-inner h2 { max-width: 680px; margin: 12px 0 0; font: 500 clamp(2.15rem,4vw,3.6rem)/1.12 var(--serif); }
+    .cta-inner p { margin: 14px 0 0; color: rgba(255,255,255,.68); }
+    .cta-inner .btn { flex-shrink: 0; }
+    /* Contact */
+    .contact { padding: 110px 0; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 75px; }
+    .contact-copy .section-title { font-size: clamp(2.2rem,4vw,3.25rem); }
+    .contact-list { display: grid; gap: 22px; margin-top: 35px; }
+    .contact-row { display: flex; gap: 15px; align-items: flex-start; }
+    .contact-icon { flex: 0 0 43px; width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid #dfd5c2; color: #997642; font-size: 1rem; }
+    .contact-row small { display: block; color: #8a9197; font-size: .65rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .contact-row strong { display: block; margin-top: 3px; font-size: .91rem; font-weight: 600; }
+    .contact-row a:hover { color: #997642; }
+    .contact-form { padding: 35px; background: white; box-shadow: var(--shadow); }
+    .form-title { margin: 0 0 25px; font: 600 1.75rem var(--serif); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #59636c; font-size: .72rem; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 12px 13px; border: 1px solid #e4e3de; border-radius: 0; outline: none; color: var(--ink); background: #fbfaf7; font-size: .82rem; }
+    .field textarea { min-height: 105px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,166,106,.12); }
+    .form-submit { width: 100%; margin-top: 18px; border: 0; }
+    .form-privacy { margin: 11px 0 0; color: #899198; font-size: .68rem; }
+    /* Footer */
+    .site-footer { padding: 58px 0 22px; color: white; background: #0b1520; }
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; padding-bottom: 40px; }
+    .footer-brand .brand-copy strong { color: white; }
+    .footer-brand .brand-copy small { color: rgba(255,255,255,.47); }
+    .footer-description { max-width: 335px; margin: 18px 0 0; color: rgba(255,255,255,.55); font-size: .8rem; }
+    .footer-nav { display: grid; grid-template-columns: repeat(2,auto); gap: 12px 38px; }
+    .footer-nav a { color: rgba(255,255,255,.68); font-size: .78rem; }
+    .footer-nav a:hover { color: var(--gold-light); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 18px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.4); font-size: .68rem; }
+    .footer-bottom a { color: var(--gold-light); }
+    .whatsapp-float { position: fixed; z-index: 15; right: 22px; bottom: 22px; width: 58px; height: 58px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; color: white; background: #1d9d61; box-shadow: 0 10px 30px rgba(0,0,0,.2); font-size: 1.45rem; transition: transform .2s; }
+    .whatsapp-float:hover { transform: translateY(-4px); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 920px) {
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: .72rem; }
+      .nav-contact { display: none; }
+      .hero-grid { min-height: 600px; gap: 25px; }
+      .hero h1 { font-size: clamp(2.9rem,6vw,4.2rem); }
+      .about-grid { gap: 48px; }
+      .contact-grid { gap: 38px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, 550px); }
+      .nav-wrap { min-height: 72px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: 71px; right: 0; left: 0; display: none; padding: 20px 24px 25px; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 18px 30px rgba(16,29,43,.08); }
+      .nav-links.open { display: grid; gap: 17px; }
+      .nav-links a { font-size: .88rem; }
+      .hero-grid { grid-template-columns: 1fr; min-height: auto; padding-top: 25px; padding-bottom: 55px; }
+      .hero-copy { padding: 35px 0 0; }
+      .hero h1 { max-width: 580px; font-size: clamp(3rem,12vw,4.7rem); }
+      .hero-copy > p { font-size: .95rem; }
+      .hero-visual { min-height: 360px; margin: 0 15px 18px 0; }
+      .hero-photo { inset: 0 0 0 13px; }
+      .hero-photo img { min-height: 360px; }
+      .hero-frame { right: -8px; bottom: -12px; }
+      .hero-stamp { right: -14px; bottom: 18px; width: 116px; height: 116px; }
+      .hero-stamp strong { font-size: 1.3rem; }
+      .hero-stamp span { max-width: 80px; font-size: .5rem; }
+      .ribbon-inner { grid-template-columns: 1fr; gap: 0; padding: 14px 0; }
+      .ribbon-item { justify-content: flex-start; padding: 12px 4px; text-align: left; }
+      .about, .services, .gallery, .contact { padding: 78px 0; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 44px; }
+      .about-visual { min-height: 350px; padding: 0 28px 28px 0; margin-left: 12px; }
+      .about-visual img { height: 330px; }
+      .about-tag { left: -12px; bottom: 38px; width: 135px; padding: 16px; }
+      .section-head { display: block; margin-bottom: 30px; }
+      .section-head .section-intro { margin-top: 14px; }
+      .service-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
+      .service-card { min-height: 245px; }
+      .service-content { right: 15px; bottom: 16px; left: 15px; }
+      .service-content h3 { font-size: 1.2rem; }
+      .service-content p { font-size: .7rem; line-height: 1.45; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 210px 150px 150px; gap: 10px; }
+      .gallery-item:first-child { grid-column: span 2; grid-row: auto; }
+      .gallery-label { left: 12px; bottom: 11px; font-size: .68rem; }
+      .cta-band { padding: 68px 0; }
+      .cta-inner { display: block; }
+      .cta-inner .btn { margin-top: 26px; }
+      .contact-form { padding: 24px 19px; }
+      .footer-top { display: grid; gap: 30px; }
+    }
+    @media (max-width: 410px) {
+      .container { width: calc(100% - 28px); }
+      .brand-copy strong { font-size: .96rem; }
+      .hero-actions { display: grid; }
+      .hero-actions .btn { width: 100%; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 260px; }
+      .about-points, .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-nav { grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+      .footer-bottom { display: grid; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EventVenue",
+    "name": "Groupe Sitou (Espace Sitou)",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Rue Chabi Mama, entrée portail secondaire du Campus Universitaire",
+      "addressLocality": "Abomey-Calavi",
+      "addressCountry": "BJ"
+    },
+    "telephone": "+229 01 94 62 57 57",
+    "description": "Prestations événementielles pour sommets, congrès, séminaires, forums, soirées, mariages, réceptions, salons, foires et expositions."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#accueil" aria-label="Groupe Sitou, accueil">
+        <span class="brand-mark"><span>S</span></span>
+        <span class="brand-copy"><strong>GROUPE SITOU</strong><small>Espace Sitou</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#prestations">Prestations</a>
+        <a href="#galerie">Inspirations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary nav-contact" href="#contact">Parler de mon événement <span class="arrow">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Événementiel · Abomey-Calavi</span>
+          <h1>Les beaux moments méritent <em>un cadre à leur hauteur.</em></h1>
+          <p>Groupe Sitou – Espace Sitou vous accompagne dans vos projets événementiels, des rencontres professionnelles aux grandes célébrations.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/2290194625757?text=Bonjour%20Groupe%20Sitou%2C%20je%20souhaite%20%C3%A9changer%20sur%20un%20projet%20d%27%C3%A9v%C3%A9nement.">Échanger sur mon projet <span class="arrow">↗</span></a>
+            <a class="btn btn-outline" href="#prestations">Découvrir les prestations</a>
+          </div>
+          <div class="hero-note">Un interlocuteur pour donner vie à vos rendez-vous.</div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=88" alt="Décoration élégante d'une réception" fetchpriority="high">
+          </div>
+          <div class="hero-frame"></div>
+          <div class="hero-stamp"><strong>Vos<br>instants</strong><span>ont leur importance</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom"></div>
+    </section>
+
+    <section class="ribbon" aria-label="Types d'événements">
+      <div class="container ribbon-inner">
+        <div class="ribbon-item"><span>01</span> Rencontres professionnelles</div>
+        <div class="ribbon-item"><span>02</span> Célébrations & réceptions</div>
+        <div class="ribbon-item"><span>03</span> Salons & expositions</div>
+      </div>
+    </section>
+
+    <section class="about" id="apropos">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1100&q=85" alt="Mise en scène d'une réception élégante" loading="lazy">
+          <div class="about-accent"></div>
+          <div class="about-tag"><strong>Groupe Sitou</strong><span>Espace événementiel</span></div>
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">L'esprit Sitou</span>
+          <h2 class="section-title">Des événements qui rassemblent et qui restent.</h2>
+          <p>Un congrès, un séminaire, un mariage ou une réception : chaque événement porte une intention particulière. Groupe Sitou met l'événementiel au service de ces moments de rencontre, de partage et de célébration.</p>
+          <p>À Abomey-Calavi, échangeons sur votre projet et le format qui correspond à vos attentes.</p>
+          <div class="about-points">
+            <div class="about-point"><span class="check">✓</span><span>Événements professionnels</span></div>
+            <div class="about-point"><span class="check">✓</span><span>Moments privés</span></div>
+            <div class="about-point"><span class="check">✓</span><span>Rencontres & forums</span></div>
+            <div class="about-point"><span class="check">✓</span><span>Salons & expositions</span></div>
+          </div>
+          <a class="btn btn-dark" href="#contact">Nous contacter <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="prestations">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Nos prestations</span>
+            <h2 class="section-title">Un événement, une occasion de faire la différence.</h2>
+          </div>
+          <p class="section-intro">Des formats variés pour vos rendez-vous professionnels, institutionnels, culturels et privés.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=850&q=82" alt="Salle aménagée pour un congrès" loading="lazy">
+            <div class="service-content"><span class="service-number">01 / PROFESSIONNEL</span><h3>Sommets & congrès</h3><p>Des temps forts pour réunir, présenter et faire avancer les idées.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=850&q=82" alt="Espace de travail pour séminaire" loading="lazy">
+            <div class="service-content"><span class="service-number">02 / ÉCHANGE</span><h3>Séminaires & forums</h3><p>Des rencontres propices au dialogue et au partage d'expériences.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=850&q=82" alt="Décoration de mariage" loading="lazy">
+            <div class="service-content"><span class="service-number">03 / CÉLÉBRATION</span><h3>Mariages & réceptions</h3><p>Pour célébrer les étapes importantes et les moments précieux.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=850&q=82" alt="Ambiance de soirée événementielle" loading="lazy">
+            <div class="service-content"><span class="service-number">04 / CONVIVIALITÉ</span><h3>Soirées</h3><p>Des instants de partage à imaginer selon l'esprit de votre événement.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1559223607-a43c990c692c?auto=format&fit=crop&w=850&q=82" alt="Salon professionnel et espace d'exposition" loading="lazy">
+            <div class="service-content"><span class="service-number">05 / RENCONTRE</span><h3>Salons & foires</h3><p>Des occasions de présenter des savoir-faire, des produits et des idées.</p></div>
+          </article>
+          <article class="service-card reveal">
+            <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&w=850&q=82" alt="Espace d'exposition et présentation" loading="lazy">
+            <div class="service-content"><span class="service-number">06 / DÉCOUVERTE</span><h3>Expositions</h3><p>Des rendez-vous pour mettre en lumière les créations et les projets.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="galerie">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Inspirations</span>
+          <h2 class="section-title">L'ambiance donne le ton.</h2>
+          <p class="section-intro">Quelques inspirations visuelles pour imaginer l'atmosphère de votre prochain événement.</p>
+        </div>
+        <div class="gallery-grid reveal">
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=85" alt="Décoration d'une grande réception" loading="lazy"><span class="gallery-label">Réceptions & célébrations</span></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=82" alt="Conférence professionnelle" loading="lazy"><span class="gallery-label">Conférences</span></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=82" alt="Ambiance de soirée" loading="lazy"><span class="gallery-label">Soirées</span></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=82" alt="Décoration de table" loading="lazy"><span class="gallery-label">Mariages</span></div>
+          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1559223607-a43c990c692c?auto=format&fit=crop&w=700&q=82" alt="Salon et exposition" loading="lazy"><span class="gallery-label">Salons & expositions</span></div>
+        </div>
+        <p class="gallery-note">Les photographies présentées sont des visuels d'inspiration et ne constituent pas des photos contractuelles des installations de Groupe Sitou.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <div>
+          <span class="eyebrow">Votre prochain rendez-vous</span>
+          <h2>Parlons de l'événement que vous souhaitez créer.</h2>
+          <p>Présentez-nous votre idée. Nous pourrons échanger sur vos besoins.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/2290194625757?text=Bonjour%20Groupe%20Sitou%2C%20je%20souhaite%20pr%C3%A9parer%20un%20%C3%A9v%C3%A9nement.">Contacter Groupe Sitou <span class="arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">Contact & réservation</span>
+          <h2 class="section-title">Faisons connaissance avec votre projet.</h2>
+          <p class="section-intro">Pour toute demande d'information ou de disponibilité, contactez directement Groupe Sitou.</p>
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="contact-icon">☎</span>
+              <div><small>Téléphone</small><strong><a href="tel:+2290194625757">+229 01 94 62 57 57</a></strong></div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-icon">⌖</span>
+              <div><small>Adresse</small><strong>1 Rue Chabi Mama, entrée portail secondaire du Campus universitaire,<br>Abomey-Calavi, Bénin</strong></div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-icon">◷</span>
+              <div><small>Contact direct</small><strong><a href="https://wa.me/2290194625757">Écrire sur WhatsApp ↗</a></strong></div>
+            </div>
+          </div>
+          <a class="btn btn-dark" style="margin-top:30px" href="https://www.google.com/maps/search/?api=1&query=1+Rue+Chabi+Mama+Abomey-Calavi+B%C3%A9nin" target="_blank" rel="noopener noreferrer">Voir l'adresse sur la carte <span class="arrow">↗</span></a>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <h3 class="form-title">Parlons de votre événement</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="nom">Votre nom</label>
+              <input id="nom" name="nom" type="text" placeholder="Comment vous appeler ?">
+            </div>
+            <div class="field">
+              <label for="type">Type d'événement *</label>
+              <select id="type" name="type" required>
+                <option value="">Sélectionner</option>
+                <option>Congrès ou sommet</option>
+                <option>Séminaire ou forum</option>
+                <option>Mariage ou réception</option>
+                <option>Soirée</option>
+                <option>Salon ou foire</option>
+                <option>Exposition</option>
+                <option>Autre projet</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="date">Date envisagée</label>
+              <input id="date" name="date" type="date">
+            </div>
+            <div class="field full">
+              <label for="details">Quelques détails sur votre projet</label>
+              <textarea id="details" name="details" placeholder="Décrivez brièvement votre besoin..."></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary form-submit" type="submit">Envoyer via WhatsApp <span class="arrow">↗</span></button>
+          <p class="form-privacy">Ce formulaire prépare un message WhatsApp. Aucune donnée n'est enregistrée sur ce site.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#accueil">
+            <span class="brand-mark"><span>S</span></span>
+            <span class="brand-copy"><strong>GROUPE SITOU</strong><small>Espace Sitou</small></span>
+          </a>
+          <p class="footer-description">L'événementiel au service de vos rencontres et de vos célébrations à Abomey-Calavi.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Navigation de pied de page">
+          <a href="#apropos">À propos</a><a href="#prestations">Prestations</a>
+          <a href="#galerie">Inspirations</a><a href="#contact">Contact</a>
+          <a href="tel:+2290194625757">Téléphone</a><a href="https://wa.me/2290194625757">WhatsApp</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Groupe Sitou – Espace Sitou. Tous droits réservés.</span>
+        <span>Site réalisé avec soin · <a href="#accueil">Retour en haut ↑</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/2290194625757?text=Bonjour%20Groupe%20Sitou" target="_blank" rel="noopener noreferrer" aria-label="Contacter Groupe Sitou sur WhatsApp">✆</a>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', function () {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('nom').value.trim() || 'Bonjour';
+      const type = document.getElementById('type').value;
+      const date = document.getElementById('date').value || 'À préciser';
+      const details = document.getElementById('details').value.trim() || 'Je souhaite obtenir des informations sur votre accompagnement.';
+      const message = 'Bonjour Groupe Sitou, je suis ' + name + '. Je souhaite discuter d’un événement de type : ' + type + '. Date envisagée : ' + date + '. Détails : ' + details;
+      window.open('https://wa.me/2290194625757?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+    });
+
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(function (item) { observer.observe(item); });
+    } else {
+      revealItems.forEach(function (item) { item.classList.add('visible'); });
+    }
+  </script>
+</body>
+</html>
